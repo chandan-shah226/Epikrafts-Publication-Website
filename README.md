@@ -1,50 +1,69 @@
 # EpiKrafts Publications
+### Crafted for Curious Minds.
 
-A modern publishing brand website and private admin dashboard built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, **Prisma**, **PostgreSQL**, and **Auth.js / NextAuth**.
+Welcome to the official website repository of **EpiKrafts Publications** — an independent publishing brand dedicated to creating engaging books, creative activities, and meaningful experiences for curious minds of all ages.
 
-> **Not an e-commerce site.** All purchasing actions redirect visitors to each book's configured Amazon marketplace product listing.
+We believe books can do more than provide information. They can inspire imagination, encourage creativity, spark curiosity, and make learning enjoyable.
 
-## Features
+## About EpiKrafts
 
-### Public Website
-- **Homepage** matching the 5-section brief:
-  1. Navigation bar (Logo, Home, Top Picks, Categories, About Us, Search)
-  2. Full-width black Hero Carousel (auto-rotation, pause on hover, swipe support, Framer Motion transitions)
-  3. Secondary quick-navigation strip with crisp icons
-  4. Top Picks for Children horizontal carousel
-  5. Top Picks for Adults horizontal carousel
-- **Categories** (`/categories`, `/categories/[slug]`)
-- **Dedicated Book Pages** (`/books/[slug]`) with cover, interior preview gallery, specs, and Amazon marketplace links
-- **Search** (`/search?q=...`)
-- **Top Picks** (`/top-picks/children`, `/top-picks/adults`)
-- **Brand Pages** (`/about`, `/contact`)
-- **SEO**: Dynamic `sitemap.xml`, `robots.txt`, per-page metadata & Open Graph tags
+EpiKrafts Publications develops thoughtfully designed books and activity-based experiences for children, young learners, families, and puzzle enthusiasts.
 
-## Getting Started
+Our publishing collection includes:
 
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
+- 🎨 Colouring and Drawing Books
+- 🧩 Activity and Puzzle Books
+- 🔎 Word Search and Brain Games
+- 🎄 Seasonal and Festive Activity Books
+- ✏️ Creative Learning and Imagination Activities
+- 📚 Books designed for different age groups and interests
 
-2. Configure environment variables:
-   Copy `.env.example` to `.env` (or `.env.local`) and fill in your PostgreSQL `DATABASE_URL`, `AUTH_SECRET` / `NEXTAUTH_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and optional Cloudinary credentials.
+Our goal is to bring creativity and discovery into everyday life through engaging printed experiences.
 
-3. Generate Prisma Client & push schema to PostgreSQL:
-   ```bash
-   npx prisma generate
-   npx prisma db push
-   ```
+## Our Vision
 
-4. Seed the initial admin user, 5 categories, 4 hero slides, and sample books:
-   ```bash
-   npx tsx prisma/seed.ts
-   ```
+To build a creative publishing brand that makes books and learning experiences more engaging, accessible, and enjoyable.
 
-5. Start the development server:
-   ```bash
-   npm run dev
-   ```
-   - Public site: `http://localhost:3000`
-   - Admin dashboard: `http://localhost:3000/admin`
+Beyond traditional retail publishing, EpiKrafts also explores creative collaborations and customised publishing opportunities for organisations, travel experiences, hospitality businesses, and other partners.
 
+## Website
+
+This repository contains the source code for the official EpiKrafts Publications website.
+
+The website is intended to showcase:
+- Our publishing catalogue
+- Featured books and latest releases
+- Product information and purchasing links
+- Brand identity and publishing journey
+- Future publishing collaborations
+
+## Technology Stack
+
+The website is built using modern web technologies.
+
+- **Framework:** Next.js
+- **Language:** TypeScript / JavaScript
+- **Frontend:** React
+- **Styling:** CSS / Tailwind CSS
+- **Database:** As configured in the project
+
+## Brand Information
+
+**Brand:** EpiKrafts Publications  
+**Tagline:** Crafted for Curious Minds.  
+**Email:** booksatepikrafts@gmail.com  
+**Instagram:** @epikrafts
+
+## Connect With Us
+
+Have a publishing idea, collaboration opportunity, or simply want to explore our collection?
+
+Reach out to us:
+
+📧 booksatepikrafts@gmail.com
+
+Instagram: @epikrafts
+
+---
+
+*EpiKrafts Publications — Creating little moments of imagination, one book at a time.*
