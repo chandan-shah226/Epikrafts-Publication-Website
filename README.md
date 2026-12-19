@@ -48,9 +48,3 @@ A modern publishing brand website and private admin dashboard built with **Next.
    - Public site: `http://localhost:3000`
    - Admin dashboard: `http://localhost:3000/admin`
 
-## Security Notes
-- Never commit `.env` or `.env.local`.
-- All write API routes (`POST`, `PUT`, `DELETE`) verify an authenticated `admin` session server-side via `requireAdmin()`.
-- Public API `GET` endpoints return only published books, enabled categories, and active carousel slides.
-- Amazon URLs are validated server-side against allowed Amazon domains.
-- Uploaded images are validated for MIME type (JPEG, PNG, WebP, AVIF) and size (max 5MB).
