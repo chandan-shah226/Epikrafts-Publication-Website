@@ -1,0 +1,124 @@
+// EpiKrafts Publications — Prisma Schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Admin ──────────────────────────────────────────────────────────────────
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("admin_users")
+}
+
+// ─── Categories ─────────────────────────────────────────────────────────────
+
+model Category {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  description String?
+  image       String?
+  order       Int      @default(0)
+  enabled     Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  books Book[]
+
+  @@map("categories")
+}
+
+// ─── Books ───────────────────────────────────────────────────────────────────
+
+model Book {
+  id              String   @id @default(cuid())
+  title           String
+  slug            String   @unique
+  description     String?
+  coverImage      String?
+  author          String   @default("EpiKrafts Publications")
+  categoryId      String?
+  ageGroup        String?
+  puzzleCount     Int?
+  pageCount       Int?
+  bookFormat      String?
+  published       Boolean  @default(false)
+  featuredChildren      Boolean @default(false)
+  featuredAdult         Boolean @default(false)
+  featuredOrder         Int?
+  featuredChildrenOrder Int?
+  featuredAdultOrder    Int?
+  previewImages         String[] @default([])
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  category     Category?     @relation(fields: [categoryId], references: [id])
+  amazonLinks  AmazonLink[]
+
+  @@map("books")
+}
+
+// ─── Amazon Links ────────────────────────────────────────────────────────────
+
+model AmazonLink {
+  id          String   @id @default(cuid())
+  bookId      String
+  marketplace String   // e.g. "US", "UK", "CA", "AU", "IN"
+  url         String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  book Book @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@unique([bookId, marketplace])
+  @@map("amazon_links")
+}
+
+// ─── Carousel ────────────────────────────────────────────────────────────────
+
+model CarouselSlide {
+  id              String   @id @default(cuid())
+  heading         String
+  subheading      String?
+  highlightedText String?
+  description     String?
+  backgroundImage String?
+  primaryBtnText  String?
+  primaryBtnUrl   String?
+  secondaryBtnText String?
+  secondaryBtnUrl  String?
+  order           Int      @default(0)
+  active          Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@map("carousel_slides")
+}
+
+// ─── Homepage Config ─────────────────────────────────────────────────────────
+
+model HomepageConfig {
+  id                     String   @id @default(cuid())
+  childrenSectionTitle   String   @default("Top Picks for Children")
+  adultSectionTitle      String   @default("Top Picks for Adults")
+  childrenViewAllUrl     String   @default("/top-picks/children")
+  adultViewAllUrl        String   @default("/top-picks/adults")
+  childrenSectionEnabled Boolean  @default(true)
+  adultSectionEnabled    Boolean  @default(true)
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+
+  @@map("homepage_config")
+}
+

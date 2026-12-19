@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# EpiKrafts Publications
+
+A modern publishing brand website and private admin dashboard built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, **Prisma**, **PostgreSQL**, and **Auth.js / NextAuth**.
+
+> **Not an e-commerce site.** All purchasing actions redirect visitors to each book's configured Amazon marketplace product listing.
+
+## Features
+
+### Public Website
+- **Homepage** matching the 5-section brief:
+  1. Navigation bar (Logo, Home, Top Picks, Categories, About Us, Search)
+  2. Full-width black Hero Carousel (auto-rotation, pause on hover, swipe support, Framer Motion transitions)
+  3. Secondary quick-navigation strip with crisp icons
+  4. Top Picks for Children horizontal carousel
+  5. Top Picks for Adults horizontal carousel
+- **Categories** (`/categories`, `/categories/[slug]`)
+- **Dedicated Book Pages** (`/books/[slug]`) with cover, interior preview gallery, specs, and Amazon marketplace links
+- **Search** (`/search?q=...`)
+- **Top Picks** (`/top-picks/children`, `/top-picks/adults`)
+- **Brand Pages** (`/about`, `/contact`)
+- **SEO**: Dynamic `sitemap.xml`, `robots.txt`, per-page metadata & Open Graph tags
+
+### Private Admin Dashboard (`/admin`)
+- Protected via server-side Auth.js session & role verification (plus optimistic cookie redirect in `src/proxy.ts`)
+- **Dashboard** overview metrics (total books, published, drafts, categories, carousel slides, featured picks)
+- **Books** CRUD: cover & interior preview uploads/URLs, details, publish/draft toggle, multi-marketplace Amazon URL management (US, UK, CA, AU, IN)
+- **Categories** CRUD: add/edit/delete, image upload/URL, reorder, enable/disable
+- **Carousel** CRUD: add/edit/delete, image upload/URL, CTA links, reorder, active toggle, live slide preview modal
+- **Homepage Management**: independently choose & reorder featured books, toggle sections on/off, edit headings & View All URLs
 
 ## Getting Started
 
-First, run the development server:
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+2. Configure environment variables:
+   Copy `.env.example` to `.env` (or `.env.local`) and fill in your PostgreSQL `DATABASE_URL`, `AUTH_SECRET` / `NEXTAUTH_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and optional Cloudinary credentials.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. Generate Prisma Client & push schema to PostgreSQL:
+   ```bash
+   npx prisma generate
+   npx prisma db push
+   ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+4. Seed the initial admin user, 5 categories, 4 hero slides, and sample books:
+   ```bash
+   npx tsx prisma/seed.ts
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+5. Start the development server:
+   ```bash
+   npm run dev
+   ```
+   - Public site: `http://localhost:3000`
+   - Admin dashboard: `http://localhost:3000/admin`
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Security Notes
+- Never commit `.env` or `.env.local`.
+- All write API routes (`POST`, `PUT`, `DELETE`) verify an authenticated `admin` session server-side via `requireAdmin()`.
+- Public API `GET` endpoints return only published books, enabled categories, and active carousel slides.
+- Amazon URLs are validated server-side against allowed Amazon domains.
+- Uploaded images are validated for MIME type (JPEG, PNG, WebP, AVIF) and size (max 5MB).
