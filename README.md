@@ -20,14 +20,6 @@ A modern publishing brand website and private admin dashboard built with **Next.
 - **Brand Pages** (`/about`, `/contact`)
 - **SEO**: Dynamic `sitemap.xml`, `robots.txt`, per-page metadata & Open Graph tags
 
-### Private Admin Dashboard (`/admin`)
-- Protected via server-side Auth.js session & role verification (plus optimistic cookie redirect in `src/proxy.ts`)
-- **Dashboard** overview metrics (total books, published, drafts, categories, carousel slides, featured picks)
-- **Books** CRUD: cover & interior preview uploads/URLs, details, publish/draft toggle, multi-marketplace Amazon URL management (US, UK, CA, AU, IN)
-- **Categories** CRUD: add/edit/delete, image upload/URL, reorder, enable/disable
-- **Carousel** CRUD: add/edit/delete, image upload/URL, CTA links, reorder, active toggle, live slide preview modal
-- **Homepage Management**: independently choose & reorder featured books, toggle sections on/off, edit headings & View All URLs
-
 ## Getting Started
 
 1. Install dependencies:
