@@ -163,6 +163,7 @@ export default function HeroCarousel({ slides }: HeroCarouselProps) {
                 className="object-cover"
                 priority={i === 0}
                 sizes="100vw"
+                unoptimized
               />
               {/* Dark overlay gradient */}
               <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/50 to-black/20" />

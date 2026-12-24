@@ -44,6 +44,8 @@ export default function CarouselManager({ initialSlides }: CarouselManagerProps)
   const [isSaving, setIsSaving] = useState(false)
   const [isUploading, setIsUploading] = useState(false)
   const [error, setError] = useState('')
+  const [uploadError, setUploadError] = useState('')
+  const [previewImgError, setPreviewImgError] = useState(false)
   const [success, setSuccess] = useState('')
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null)
   const [form, setForm] = useState(EMPTY_FORM)
@@ -52,6 +54,8 @@ export default function CarouselManager({ initialSlides }: CarouselManagerProps)
     setEditingId(null)
     setForm({ ...EMPTY_FORM, order: slides.length + 1 })
     setError('')
+    setUploadError('')
+    setPreviewImgError(false)
     setShowForm(true)
   }
 
@@ -71,24 +75,36 @@ export default function CarouselManager({ initialSlides }: CarouselManagerProps)
       active: s.active,
     })
     setError('')
+    setUploadError('')
+    setPreviewImgError(false)
     setShowForm(true)
   }
 
   async function handleImageUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]
+    e.target.value = ''
     if (!file) return
     setIsUploading(true)
     setError('')
+    setUploadError('')
+    setPreviewImgError(false)
     try {
       const fd = new FormData()
       fd.append('file', file)
       fd.append('folder', 'carousel')
       const res = await fetch('/api/upload', { method: 'POST', body: fd })
-      const data = await res.json()
+      const data = await res.json().catch(() => ({}))
       if (!res.ok) throw new Error(data.error ?? 'Upload failed')
       setForm((f) => ({ ...f, backgroundImage: data.url }))
+      setSuccess(
+        data.storage === 'local'
+          ? 'Image uploaded locally. Click Save/Create Slide to apply.'
+          : 'Image uploaded. Click Save/Create Slide to apply.'
+      )
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Upload failed')
+      const msg = err instanceof Error ? err.message : 'Upload failed'
+      setUploadError(msg)
+      setError(msg)
     } finally {
       setIsUploading(false)
     }
@@ -396,25 +412,73 @@ export default function CarouselManager({ initialSlides }: CarouselManagerProps)
               <input
                 type="text"
                 value={form.backgroundImage}
-                onChange={(e) => setForm((f) => ({ ...f, backgroundImage: e.target.value }))}
-                placeholder="https://..."
+                onChange={(e) => {
+                  setPreviewImgError(false)
+                  setUploadError('')
+                  setForm((f) => ({ ...f, backgroundImage: e.target.value }))
+                }}
+                placeholder="https://... or upload an image file"
                 className="flex-1 border border-gray-200 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400"
               />
-              <label className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-gray-100 hover:bg-gray-200 rounded-xl text-xs font-semibold text-gray-700 cursor-pointer">
+              <label className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-gray-100 hover:bg-gray-200 rounded-xl text-xs font-semibold text-gray-700 cursor-pointer whitespace-nowrap">
                 {isUploading ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
                 ) : (
                   <Upload className="w-3.5 h-3.5" />
                 )}
-                Upload
+                {isUploading ? 'Uploading...' : 'Upload'}
                 <input
                   type="file"
-                  accept="image/*"
+                  accept="image/jpeg,image/png,image/webp,image/avif,image/gif"
                   onChange={handleImageUpload}
+                  disabled={isUploading}
                   className="hidden"
                 />
               </label>
             </div>
+            {uploadError && (
+              <p className="mt-1.5 text-xs text-red-600 font-medium">{uploadError}</p>
+            )}
+            {form.backgroundImage && (
+              <div className="mt-3 flex items-center gap-3 p-2 bg-gray-50 rounded-xl border border-gray-200">
+                <div className="relative w-32 h-16 rounded-lg overflow-hidden bg-black flex-shrink-0">
+                  {previewImgError ? (
+                    <div className="w-full h-full flex items-center justify-center text-[10px] text-red-300 px-2 text-center">
+                      Could not load image
+                    </div>
+                  ) : (
+                    <Image
+                      src={form.backgroundImage}
+                      alt="Selected slide background"
+                      fill
+                      className="object-cover"
+                      unoptimized
+                      onError={() => setPreviewImgError(true)}
+                    />
+                  )}
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="text-xs font-medium text-gray-700 truncate">
+                    {form.backgroundImage}
+                  </p>
+                  <p className="text-[11px] text-gray-500">
+                    {previewImgError
+                      ? 'Check that this URL points directly to an image file.'
+                      : 'Image ready. Click Save/Create Slide to keep it.'}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPreviewImgError(false)
+                    setForm((f) => ({ ...f, backgroundImage: '' }))
+                  }}
+                  className="px-2.5 py-1 text-xs font-medium text-gray-600 hover:text-red-600 rounded-lg hover:bg-red-50"
+                >
+                  Remove
+                </button>
+              </div>
+            )}
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -519,6 +583,7 @@ export default function CarouselManager({ initialSlides }: CarouselManagerProps)
                       fill
                       className="object-cover opacity-80"
                       sizes="112px"
+                      unoptimized
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center text-[10px] text-gray-500">

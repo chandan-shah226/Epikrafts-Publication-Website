@@ -91,6 +91,7 @@ export default async function BookPage({ params }: Props) {
                     className="object-cover"
                     sizes="(max-width: 768px) 100vw, 400px"
                     priority
+                    unoptimized
                   />
                 ) : (
                   <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-gray-100 to-gray-200">
@@ -127,6 +128,7 @@ export default async function BookPage({ params }: Props) {
                           fill
                           className="object-cover"
                           sizes="80px"
+                          unoptimized
                         />
                       </div>
                     ))}

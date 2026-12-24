@@ -60,6 +60,7 @@ export default async function CategoriesPage() {
                     fill
                     className="object-cover opacity-50 group-hover:opacity-60 transition-opacity duration-300 group-hover:scale-105 transition-transform"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    unoptimized
                   />
                 )}
                 {!cat.image && (

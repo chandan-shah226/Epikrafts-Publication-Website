@@ -190,7 +190,7 @@ export default function BookForm({ book, categories, mode }: BookFormProps) {
             <h2 className="text-sm font-bold text-gray-900 mb-3">Book Cover</h2>
             <div className="relative aspect-[3/4] rounded-xl overflow-hidden bg-gray-100 mb-3">
               {coverPreview ? (
-                <Image src={coverPreview} alt="Cover" fill className="object-cover" />
+                <Image src={coverPreview} alt="Cover" fill className="object-cover" unoptimized />
               ) : (
                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-gray-400">
                   <Upload className="w-6 h-6" />

@@ -363,6 +363,7 @@ export default function CategoriesManager({ initialCategories }: CategoriesManag
                       fill
                       className="object-cover"
                       sizes="64px"
+                      unoptimized
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center text-[10px] text-gray-500">

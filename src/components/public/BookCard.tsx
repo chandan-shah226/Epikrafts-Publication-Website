@@ -29,6 +29,7 @@ export default function BookCard({ book, variant = 'default' }: BookCardProps) {
               fill
               className="object-cover transition-transform duration-400 group-hover:scale-105"
               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+              unoptimized
             />
           ) : (
             <div className="absolute inset-0 bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">

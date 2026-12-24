@@ -82,6 +82,7 @@ export default async function AdminBooksPage() {
                               width={40}
                               height={56}
                               className="object-cover w-full h-full"
+                              unoptimized
                             />
                           ) : (
                             <div className="w-full h-full flex items-center justify-center">
